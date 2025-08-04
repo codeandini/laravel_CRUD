@@ -1,0 +1,15 @@
+<?php
+
+//contoh where
+$products = product::where('price', '>', 100)->get();
+
+$articles = Article::where('published_at', '2023-01-01')->ger();
+
+//contoh wherein
+$products = products::wherein('price', '>', 100)->get();
+
+//contoh whereNotin
+$articles = Article::('published_at', '2023-01-01')->get();
+
+//contoh whereBetween
+$orders = order::whereBetween('total_price', [100000,300000])->git();

@@ -1,0 +1,45 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\PenjualanTas;
+
+class PenjualanTasController extends Controller
+{
+    public function index()
+    {
+    $data = PenjualanTas::paginate(5);
+    return view('penjualan_tas.index', compact('data'));
+    }
+
+    public function create()
+    {
+        return view('penjualan_tas.create');
+    }
+
+    public function store(Request $request)
+    {
+        PenjualanTas::create($request->all());
+        return redirect()->route('penjualanTas.index')->with('success', 'Data berhasil ditambahkan!');
+    }
+
+    public function edit($id)
+    {
+        $item = PenjualanTas::findOrFail($id);
+        return view('penjualan_tas.edit', compact('item'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $item = PenjualanTas::findOrFail($id);
+        $item->update($request->all());
+        return redirect()->route('penjualanTas.index')->with('success', 'Data berhasil diupdate!');
+    }
+
+    public function destroy($id)
+    {
+        PenjualanTas::destroy($id);
+        return redirect()->route('penjualanTas.index')->with('success', 'Data berhasil dihapus!');
+    }
+}

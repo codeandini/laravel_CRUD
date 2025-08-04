@@ -1,0 +1,11 @@
+<?php
+
+use App\PenjualanTas;
+
+$data = PenjualanTas::paginate(15);
+
+@foreach($data as $item)
+    <div>{{ $item->nama_pembeli }}</div>
+@endforeach
+
+{{ $data->links() }}
